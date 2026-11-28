@@ -51,8 +51,9 @@ Orientation (Rx, Ry, Rz) is approximately (-180°, 0°, 0°) for all targets.
 4. To run on a real controller, load `program/SUHANI.JBI` and first verify the tool data (Tool 9) and user frame on the robot.
 
 ## Simulation
+https://github.com/user-attachments/assets/cab5173f-cf32-4f37-8c7e-8c63767e88f1
 
-[Watch the simulation video](media/simulation.mp4)
+
 
 ## Notes  
 
