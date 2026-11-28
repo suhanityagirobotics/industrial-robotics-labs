@@ -64,7 +64,9 @@ Call flow: `TTT-TURN` → `TTT-1` → `TTT-WB` (win, then block) → `TTT-MOVE`.
 
 ## Video Demonstration
 
-[▶ Watch the Yaskawa Robot Playing Tic-Tac-Toe](./yaskawa-tic-tac-toe-demonstration.mp4)   
+https://github.com/user-attachments/assets/f365bfa8-9296-4619-a316-7953f1ab3f37
+
+
 
 ## Notes
 
