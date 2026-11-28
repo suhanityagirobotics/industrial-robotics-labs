@@ -53,6 +53,14 @@ Orientation (Rx, Ry, Rz) is approximately (-180°, 0°, 0°) for all targets.
 ## Simulation
 https://github.com/user-attachments/assets/cab5173f-cf32-4f37-8c7e-8c63767e88f1
 
+## Real Robot Demonstration
+
+Video of the Yaskawa Motoman HP6 executing the SUHANI program on the real robot.
+
+https://github.com/user-attachments/assets/cf40b3e2-8d21-4763-b986-6b2c187411ea
+
+
+
 
 
 ## Notes  
