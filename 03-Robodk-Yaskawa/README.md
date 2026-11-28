@@ -2,8 +2,7 @@
 
 Offline robot program created in **RoboDK 6.2.2** for a **Yaskawa Motoman HP6**, exported as a Yaskawa INFORM job (`.JBI`).
 
-![RoboDK station](media/screenshot.png)
-
+![RoboDK station](robodk.png)
 ## Overview
 
 | Item | Details |
