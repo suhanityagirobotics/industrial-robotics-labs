@@ -3,8 +3,9 @@
 An Arduino Uno reads an HC-SR04 ultrasonic distance sensor and switches a 5V relay when an object comes closer than a set distance. The relay is wired to a digital input of the Yaskawa robot controller, so putting a hand near the sensor makes the robot start its movement.
 
 ## Demo Video
+https://github.com/user-attachments/assets/2f8f2e07-3dcf-4e49-aadc-cd42524b0de7
 
-*Drag `demo.mp4` into the editor here, then delete this line.*
+
 
 ## How It Works
 
