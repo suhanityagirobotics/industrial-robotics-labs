@@ -47,14 +47,6 @@ Movement speed was adjusted using the SLOW, FAST and HIGH SPEED settings.
 
 Robot positions were stored in position variables such as `P000`, `P001` and `P002`.
 
-The following procedure was used to teach positions:
-
-1. Open VARIABLE → POSITION (ROBOT) from the Main Menu.
-2. Select the required position variable.
-3. Jog the robot to the desired location.
-4. Press SELECT and ENTER to store the current position.
-5. Use the saved position variable in the robot motion program.
-
 ![Yaskawa position variable menu](media/01-pendant-position-menu-fig12.jpg)
 
 *Figure 1. Position variable menu and robot job.*
@@ -67,26 +59,13 @@ The following procedure was used to teach positions:
 
 Before developing the final trajectory, basic movement sequences were tested.
 
-The robot was programmed to move between previously taught positions and return to the starting position.
-
-Different movement speeds were also tested to understand how the robot responds to changes in motion commands.
-
 ![Yaskawa initial motion tests](media/03-initial-motion-tests-fig14.jpg)
 
 *Figure 3. Initial motion tests between taught positions.*
 
 ## 3. Custom Trajectory Planning
 
-The main practical task involved programming the Yaskawa robot to draw a custom geometric trajectory using a pen attached to its gripper.
-
-The assigned trajectory consisted of:
-
-- A 200 mm vertical straight line.
-- A 200 mm horizontal straight line.
-- A quarter-circle arc (90°) with a radius of 150 mm.
-- A final 150 mm vertical straight line.
-
-The trajectory was planned using several taught positions, identified as `MOVJ1`–`MOVJ5`, `MOVC1` and `MOVC2`.
+The assigned trajectory consisted of a 200 mm vertical straight line, a 200 mm horizontal straight line, a quarter-circle arc (90°) with a radius of 150 mm, and a final 150 mm vertical straight line.
 
 ![Assigned trajectory sketch](media/04-trajectory-sketch-fig15.jpg)
 
@@ -99,8 +78,6 @@ The trajectory was planned using several taught positions, identified as `MOVJ1`
 ## 4. Physical Robot Setup
 
 A pen was clamped in the gripper of the Yaskawa robot, while a sheet of paper was fixed to the working table.
-
-This setup allowed the robot to physically reproduce the programmed trajectory.
 
 ![Pen clamped in the Yaskawa robot gripper](media/06-pen-gripper-setup-fig17.jpg)
 
@@ -117,11 +94,9 @@ The trajectory was implemented using Yaskawa INFORM motion instructions.
 | `MOVC` | Circular movement through defined points |
 | `TIMER` | Introduces a programmed delay |
 
-The program used joint movement for positioning and linear/circular movement for following the drawing trajectory.
+### Trajectory instruction sequence
 
-### Trajectory Program
-
-The following is the trajectory instruction sequence documented during the laboratory work:
+The following sequence is transcribed from the laboratory report. The taught position data are stored on the robot controller and are not included here.
 
 ```text
 NOP
@@ -138,19 +113,9 @@ TIMER T=1.00
 END
 ```
 
-### Program Settings
-
-- Joint movement speed: `VJ = 10.00`
-- Linear and circular movement speed: `V = 11.0`
-- Programmed delay: `TIMER T=1.00`
-
 ## 6. Trajectory Execution and Continuous Operation
 
-After programming, the trajectory was tested on the physical Yaskawa robot.
-
-The program was executed in PLAY mode, allowing the robot to repeat the drawing sequence continuously without manually restarting it after every cycle.
-
-The trajectory was also checked in RoboDK before execution on the physical robot.
+The drawing job was run in PLAY mode so that the robot repeated the shape continuously.
 
 ![Yaskawa robot executing the programmed trajectory](media/07-trajectory-execution-fig18.jpg)
 
@@ -162,37 +127,14 @@ The trajectory was also checked in RoboDK before execution on the physical robot
 
 ## 7. Video Demonstrations
 
-The following recordings document the practical robot programming and execution activities.
-
 - [Initial robot motion tests](https://drive.google.com/file/d/1BR1xvggE9YbUYMZSzrqOmBztmmvztFzF/view?usp=sharing)
 - [Trajectory and pen setup demonstration](https://drive.google.com/file/d/19FmE50R0b7R_Ce6cnfiNJ0-FQ5aauWDk/view?usp=sharing)
 - [Trajectory execution demonstration 1](https://drive.google.com/file/d/1Du5d_vrtArRHg0ZRCSwClFBJ3O4jSZSn/view?usp=sharing)
 - [Trajectory execution demonstration 2](https://drive.google.com/file/d/1M2pmtS5bTyQ2_HO2_kS00QbZXCGMJ1sX/view?usp=sharing)
 
-## 8. Results
+## 8. Results and Learning Outcomes
 
-The Yaskawa Motoman successfully executed the programmed drawing trajectory.
-
-The robot followed the planned movement sequence using joint, linear and circular motion instructions. Continuous execution allowed the robot to repeat the trajectory without manually restarting the program after every cycle.
-
-The laboratory demonstrated the practical application of position teaching, robot motion programming and trajectory execution.
-
-## 9. Key Learning Outcomes
-
-- Practical experience operating an industrial Yaskawa robot.
-- Understanding robot jogging and coordinate systems.
-- Teaching and modifying Cartesian robot positions.
-- Familiarity with Yaskawa INFORM programming.
-- Understanding joint, linear and circular movement instructions.
-- Developing geometric trajectories for industrial robot applications.
-- Testing robot programs through simulation and physical execution.
-
-## 10. Possible Improvements
-
-- Improve trajectory accuracy through more precise position teaching.
-- Experiment with different movement speeds.
-- Explore more complex geometric paths.
-- Integrate external sensors for automated robot control.
+The Yaskawa Motoman executed the programmed drawing trajectory and repeated it in a loop. The laboratory provided practical experience in robot jogging, position teaching, INFORM motion instructions, trajectory planning and execution.
 
 ## Author
 
@@ -205,3 +147,9 @@ GitHub: [@suhanityagirobotics](https://github.com/suhanityagirobotics)
 ---
 
 *This additional laboratory project is part of my practical learning in industrial robotics and intelligent automation at VILNIUS TECH.*
+
+---
+
+## Image files
+
+The README uses eight images stored in the `media/` folder. GitHub does not extract image files from ZIP archives. Extract the ZIP locally and upload the individual JPG files into `yaskawa-motoman-control/media/` using the exact filenames referenced above.
