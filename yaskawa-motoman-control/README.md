@@ -47,7 +47,9 @@ Movement speed was adjusted using the SLOW, FAST and HIGH SPEED settings.
 
 Robot positions were stored in position variables such as `P000`, `P001` and `P002`.
 
-![Yaskawa position variable menu](media/01-pendant-position-menu-fig12.jpg)
+<img width="589" height="491" alt="01-pendant-position-menu-fig12" src="https://github.com/user-attachments/assets/7d9c1f55-2b3a-4dcc-b7d9-9a9f60e58a99" />
+
+
 
 *Figure 1. Position variable menu and robot job.*
 
