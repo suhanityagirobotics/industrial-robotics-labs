@@ -53,7 +53,8 @@ Robot positions were stored in position variables such as `P000`, `P001` and `P0
 
 *Figure 1. Position variable menu and robot job.*
 
-![Taught position P002](media/02-taught-position-p002-fig13.jpg)
+<img width="589" height="505" alt="02-taught-position-p002-fig13" src="https://github.com/user-attachments/assets/400a54f8-d317-4dfc-be64-1b895cb2564b" />
+
 
 *Figure 2. Position variable P002 after teaching.*
 
@@ -61,7 +62,8 @@ Robot positions were stored in position variables such as `P000`, `P001` and `P0
 
 Before developing the final trajectory, basic movement sequences were tested.
 
-![Yaskawa initial motion tests](media/03-initial-motion-tests-fig14.jpg)
+<img width="1140" height="500" alt="03-initial-motion-tests-fig14" src="https://github.com/user-attachments/assets/66c61b8b-0765-4257-84cb-13543fd59f35" />
+
 
 *Figure 3. Initial motion tests between taught positions.*
 
@@ -69,11 +71,12 @@ Before developing the final trajectory, basic movement sequences were tested.
 
 The assigned trajectory consisted of a 200 mm vertical straight line, a 200 mm horizontal straight line, a quarter-circle arc (90°) with a radius of 150 mm, and a final 150 mm vertical straight line.
 
-![Assigned trajectory sketch](media/04-trajectory-sketch-fig15.jpg)
+<img width="519" height="595" alt="04-trajectory-sketch-fig15" src="https://github.com/user-attachments/assets/a28d55b1-a79d-4a18-bf01-12ee44a79eb7" />
 
 *Figure 4. Assigned straight-line and quarter-circle trajectory.*
 
-![Trajectory waypoints](media/05-trajectory-waypoints-fig16.jpg)
+<img width="519" height="924" alt="05-trajectory-waypoints-fig16" src="https://github.com/user-attachments/assets/abaa2728-7453-4f2c-abad-5a408f05b975" />
+
 
 *Figure 5. Trajectory planning and waypoint identification.*
 
@@ -81,7 +84,7 @@ The assigned trajectory consisted of a 200 mm vertical straight line, a 200 mm h
 
 A pen was clamped in the gripper of the Yaskawa robot, while a sheet of paper was fixed to the working table.
 
-![Pen clamped in the Yaskawa robot gripper](media/06-pen-gripper-setup-fig17.jpg)
+<img width="439" height="586" alt="06-pen-gripper-setup-fig17" src="https://github.com/user-attachments/assets/1cc118b4-2d74-466b-9fc2-30419088d875" />
 
 *Figure 6. Pen mounted in the Yaskawa robot gripper.*
 
@@ -119,11 +122,13 @@ END
 
 The drawing job was run in PLAY mode so that the robot repeated the shape continuously.
 
-![Yaskawa robot executing the programmed trajectory](media/07-trajectory-execution-fig18.jpg)
+<img width="1140" height="500" alt="07-trajectory-execution-fig18" src="https://github.com/user-attachments/assets/3698bef6-5b0c-49d5-92b9-f85131ce3a3e" />
+
 
 *Figure 7. Yaskawa robot executing the drawing trajectory.*
 
-![Yaskawa robot repeating the trajectory](media/08-continuous-loop-fig19.jpg)
+<img width="1140" height="500" alt="03-initial-motion-tests-fig14" src="https://github.com/user-attachments/assets/d75279ca-6471-47fe-999a-bc9c6e6e9455" />
+
 
 *Figure 8. Continuous execution of the programmed drawing job.*
 
