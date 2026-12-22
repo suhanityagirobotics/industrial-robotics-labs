@@ -157,6 +157,6 @@ GitHub: [@suhanityagirobotics](https://github.com/suhanityagirobotics)
 
 ---
 
-## Image files
+## Media packaging
 
-The README uses eight images stored in the `media/` folder. GitHub does not extract image files from ZIP archives. Extract the ZIP locally and upload the individual JPG files into `yaskawa-motoman-control/media/` using the exact filenames referenced above.
+The illustrations embedded above currently use GitHub-hosted attachment URLs. The repository also contains `yaskawa-readme-media.zip`, an archive of the supporting image files. To make this project self-contained, extract that archive and upload the individual JPG files into a `media/` folder, then update the image links to use relative paths. The archive itself is not automatically expanded by GitHub.
