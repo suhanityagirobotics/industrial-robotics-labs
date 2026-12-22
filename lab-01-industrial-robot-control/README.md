@@ -2,6 +2,10 @@
 
 This laboratory covered the operation and programming of two industrial robots: the ABB GoFa CRB 15000 and the Yaskawa Motoman. We used the programming pendants to jog the robots, teach positions, adjust speeds and run motion programs.
 
+## My hands-on contribution
+
+I personally operated and programmed both the ABB GoFa CRB 15000 and Yaskawa Motoman during the practical sessions. My work included jogging, teaching positions, changing motion speeds, working with coordinate systems, writing and running RAPID and INFORM examples, and carrying out the demonstrated robot movements. I used the lab instructions and guidance when needed; the practical work was primarily completed by me.
+
 ## 1. ABB GoFa CRB 15000
 
 We used the ABB FlexPendant and RAPID to practise jogging, target teaching, speed changes, repeated movements, gripper operation, shape paths and a cube pick-and-place task.

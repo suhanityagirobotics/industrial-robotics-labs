@@ -2,6 +2,10 @@
 
 This lab was about preparing a SHERPA-B mobile robot to navigate around the laboratory. We used the robot's LiDAR data to build a map, set the areas where it could travel and create a mission with several destinations.
 
+## My hands-on contribution
+
+I carried out the SHERPA-B mapping and mission workflow: recording the environment in Follow-me mode, preparing the map in MapFabric, defining navigation areas and destinations in RoadEditor, and configuring and running the mission in Mission Editor. I used the tool workflow and guidance where needed; the practical setup was primarily completed by me.
+
 ## 1. Recording the laboratory
 
 We connected to the robot over Wi-Fi, opened ToolSuite and used Follow-me mode. One person walked around the laboratory while the robot followed and recorded the environment. The recording was saved as `Log.odo`.

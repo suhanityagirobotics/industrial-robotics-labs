@@ -2,6 +2,10 @@
 
 For this lab, our group programmed a Yaskawa robot to play Tic-Tac-Toe on a whiteboard. The robot keeps the board state in controller variables, chooses a cell and uses a pen attached to the robot to draw its mark.
 
+## My hands-on contribution
+
+I worked on the Yaskawa Tic-Tac-Toe programming, including the board-state variables, win/block checks, move-selection logic and robot drawing sequence. I used the laboratory instructions and guidance where needed; the programming and practical robot work were primarily completed by me. The human move is entered manually, and the documented strategy is not an exhaustive optimal-play algorithm.
+
 [Watch the robot demonstration](https://github.com/user-attachments/assets/f365bfa8-9296-4619-a316-7953f1ab3f37)
 
 ## Hardware and setup

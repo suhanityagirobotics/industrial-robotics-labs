@@ -2,6 +2,10 @@
 
 In this lab, our group used RoboDK to create a drawing path for a Yaskawa Motoman HP6. We set up the robot and pen tool in the software, created targets, simulated the path and exported a Yaskawa job.
 
+## My hands-on contribution
+
+I worked on the RoboDK station setup, robot/tool and reference-frame configuration, target creation, path simulation and Yaskawa program export. I also prepared the Python TCP-calibration example to demonstrate the least-squares calculation with synthetic test data. I used documentation and guidance where needed; the modelling, simulation and example implementation were primarily my work.
+
 ## Files in this folder
 
 - [lab 3.rdk](lab%203.rdk) – the native RoboDK station file.

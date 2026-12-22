@@ -2,6 +2,10 @@
 
 In this lab, our group connected an Arduino Uno and an HC-SR04 ultrasonic sensor to a Yaskawa robot through a 5 V relay module. The Arduino measured the distance to an object and used the relay to switch a general-purpose digital input on the robot controller.
 
+## My hands-on contribution
+
+I assembled and wired the Arduino Uno, HC-SR04 ultrasonic sensor and relay circuit, wrote and tested the Arduino sketch, and connected the relay output to the Yaskawa controller's general-purpose input for the demonstration. I used the laboratory instructions and guidance where needed; the practical wiring and coding were primarily completed by me.
+
 ## Hardware
 
 - Arduino Uno

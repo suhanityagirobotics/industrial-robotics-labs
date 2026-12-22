@@ -6,6 +6,12 @@ This repository documents practical work from my *Robots, Intelligent Automation
 
 The work includes group laboratory activities. Project pages describe the available evidence and identify where controller-specific data, complete source files or independent validation are not included.
 
+## My hands-on contribution
+
+I personally carried out the practical work across these laboratories, including ABB and Yaskawa robot operation and programming, Arduino sensor wiring and coding, RoboDK station modelling and simulation, the Python TCP-calibration example, SHERPA-B mapping and mission setup, and the Yaskawa Tic-Tac-Toe program. I used the laboratory brief, technical references and guidance where needed, but the hands-on implementation and learning were primarily my own. The repository notes where work was completed in a group and where files or controller data are incomplete.
+
+**Laboratory portfolio defence: 9/10** (VILNIUS TECH).
+
 ## Projects at a glance
 
 | Lab | Project | Platforms and tools | Evidence |
