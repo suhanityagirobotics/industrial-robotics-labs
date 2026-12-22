@@ -64,11 +64,11 @@ Key settings:
 
 ## Yaskawa robot-side job
 
-The repository includes [SENSOR_TRIGGER.JBI](robot-side/SENSOR_TRIGGER.JBI), based on the robot program shown in the laboratory report.
+The repository includes [SENSOR_TRIGGER_job_excerpt.txt](robot-side/SENSOR_TRIGGER_job_excerpt.txt), based on the robot program shown in the laboratory report.
 
 The job waits for IN#(1) to turn ON, moves from waiting position P001 to working position P002, pauses for one second, returns to P001, waits for the input to turn OFF, and repeats.
 
-P001 and P002 are taught positions stored on the controller. They are not universal coordinates and must be retaught/verified for the actual cell.
+P001 and P002 are taught positions stored on the controller. They are not universal coordinates and must be retaught/verified for the actual cell. The excerpt does not contain the controller's position data or complete job metadata.
 
 ## Evidence
 
