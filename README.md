@@ -1,54 +1,62 @@
-# Suhani Tyagi | Industrial Robotics & Intelligent Automation
+# Industrial Robotics Lab Work
 
-**Applied Artificial Intelligence student at VILNIUS TECH**  
-Practical portfolio covering industrial robot programming, offline simulation, embedded sensing, mobile robot navigation and robot-based decision logic.
+Hi, I'm Suhani, an Applied Artificial Intelligence student at VILNIUS TECH.
 
-This repository documents university laboratory projects and the engineering work behind them. It is organised for reviewers who want to understand the problem, the system, the implementation, the evidence and the limitations—not just browse a collection of screenshots.
+This repository contains practical work from my *Robots, Intelligent Automation* course. The projects cover ABB and Yaskawa robot programming, an Arduino sensor connected to a robot controller, offline programming in RoboDK, mobile robot navigation and a robot that plays Tic-Tac-Toe.
 
-## Start here
+Some of the laboratory work was completed in a group. I've kept the project descriptions factual and noted where the files are examples or where controller-specific data is not included.
 
-| Featured project | Engineering focus | Evidence in this repository |
-|---|---|---|
-| [Sensor-triggered Yaskawa robot · Lab 02](04-arduino-ultrasonic-yaskawa/README.md) | Arduino Uno, HC-SR04, relay interface, 24 V digital input and robot-side INFORM job | Arduino sketch, wiring/setup photographs, Yaskawa job excerpt and demonstration |
-| [Robot Tic-Tac-Toe · Lab 05](02-yaskawa-robot-programming/README.md) | INFORM job structure, board-state logic, win/block decisions and pen trajectory execution | Four job files, robot photographs and demonstration video |
-| [RoboDK offline programming · Lab 03](03-Robodk-Yaskawa/README.md) | Offline programming, TCP calibration, work frames, simulation and JBI export | Generated Yaskawa job, RoboDK screenshot and a runnable synthetic TCP-calibration example |
-| [SHERPA-B mobile robot · Lab 04](lab-04-sherpa-b/README.md) | LiDAR mapping, map preparation, navigation zones and autonomous missions | Five-step workflow documented; standalone media and map/mission files are still to be uploaded |
-| [Industrial robot control · Lab 01](lab-01-industrial-robot-control/README.md) | ABB GoFa, Yaskawa Motoman, RAPID, INFORM, motion control and pick and place | Robot programs, pendant photographs and lab documentation |
+## Projects
 
-## Technical areas demonstrated
+### Lab 01 – Industrial robot control
+Worked with an ABB GoFa CRB 15000 and a Yaskawa Motoman robot. The exercises included jogging, teaching positions, changing motion speeds, writing RAPID and INFORM programs, and testing robot movements.
 
-- **Industrial robot programming:** ABB RAPID and Yaskawa INFORM; joint, linear and circular motion; taught positions; loops; timers; gripper routines.
-- **Offline programming:** RoboDK station setup, robot/tool/workpiece frames, TCP calibration, simulation and Yaskawa JBI generation.
-- **Embedded sensing:** Arduino Uno, HC-SR04 ultrasonic ranging, relay switching and a 24 V robot-controller digital input.
-- **Mobile robotics:** SHERPA-B Follow-me mapping, MapFabric map processing, RoadEditor navigation zones and Mission Editor routes.
-- **Robot task logic:** board-state variables, win/block checks, conditional logic, subroutines and cell-specific robot motion.
-- **Supporting tools:** Python and NumPy for a numerical TCP-calibration demonstration; SolidWorks was used during the robotic-cell laboratory for tool/part modelling.
+- [Lab overview](lab-01-industrial-robot-control/README.md)
+- [ABB GoFa programs and photos](labs/lab-01-abb-gofa-robot-programming/README.md)
+- [Yaskawa jogging and trajectory work](yaskawa-motoman-control/README.md)
 
-## How to review a project
+### Lab 02 – Ultrasonic sensor and Yaskawa robot
+An Arduino Uno reads an HC-SR04 sensor and switches a relay when an object is within the set distance. The relay is connected to a general-purpose input on the Yaskawa controller.
 
-Each project README is intended to answer five practical questions:
+[Project details, sketch and wiring photos](04-arduino-ultrasonic-yaskawa/README.md)
 
-1. **Problem:** What was the robot or system required to do?
-2. **System:** Which robot, controller, sensors, tools and software were used?
-3. **Implementation:** Which programs, motion instructions or workflows were developed?
-4. **Verification:** What was tested on the simulator or physical equipment, and what evidence is available?
-5. **Limitations:** Which controller-specific settings, taught positions or external assets are not included?
+### Lab 03 – Offline programming with RoboDK
+Created and simulated a drawing path in RoboDK, then exported a Yaskawa INFORM job. The repository has the exported JBI file and a small Python example that demonstrates the TCP calibration calculation using synthetic data.
 
-## Project scope and reproducibility
+[Project details and files](03-Robodk-Yaskawa/README.md)
 
-These projects were completed in a university laboratory context; some activities were team exercises. The project pages distinguish the documented group task from the files currently available in this repository. They should not be interpreted as production-certified automation systems.
+### Lab 04 – SHERPA-B mobile robot
+Worked through the mobile robot setup: recording the lab with Follow-me, preparing the map in MapFabric, setting navigation areas in RoadEditor and building a mission in Mission Editor.
 
-Robot programs are **reference material, not ready-to-run deployment packages**. Before any physical execution, a qualified operator must verify the robot model, controller version, tool data, work frame, taught positions, payload, speed limits, workspace and safeguarding. The Tic-Tac-Toe taught positions and some laboratory controller settings are stored on the physical controller and are not represented as portable files here.
+[Project notes](lab-04-sherpa-b/README.md)
 
-## Repository roadmap
+### Lab 05 – Robot Tic-Tac-Toe
+Programmed a Yaskawa robot to choose a cell on a 3×3 board and draw its mark with a pen. The decision logic checks for a winning move, blocks the opponent where possible and otherwise follows a fixed cell priority.
 
-The next documentation improvements are to add the native RoboDK station and simulation export, upload the five SHERPA-B task images, extract the additional ABB/Yaskawa media from the supplied archives, and record any controller-specific files that can be shared safely.
+[Programs, explanation and video](02-yaskawa-robot-programming/README.md)
 
-## Author
+## Tools and topics
+
+- ABB RAPID and Yaskawa INFORM
+- Industrial robot jogging, taught positions and motion instructions
+- RoboDK offline programming
+- Arduino Uno and HC-SR04 ultrasonic sensor
+- Relay switching and digital I/O
+- SHERPA-B mapping and autonomous missions
+- Python and NumPy for a TCP calibration example
+- SolidWorks for tool and part modelling during the lab
+
+## Notes about the files
+
+Some robot positions and settings are stored on the physical controllers and are not included here. A few programs are therefore useful for reading and understanding, but are not complete files that can be loaded directly onto a robot.
+
+The RoboDK JBI export in this repository uses Tool 9 and BASE coordinates. The example listing in the written report uses Tool 4 and USER 1. I have kept that difference visible in the Lab 03 notes rather than implying the two files are identical.
+
+Always check the robot model, tool, work frame, taught positions, speed and safety setup before running a program on physical equipment.
+
+## About
 
 **Suhani Tyagi**  
-Applied Artificial Intelligence · VILNIUS TECH  
-[GitHub profile](https://github.com/suhanityagirobotics) · [LinkedIn](https://www.linkedin.com/in/suhanityagi06/)
+Applied Artificial Intelligence, VILNIUS TECH
 
----
-*Built as an evidence-led engineering portfolio: clear implementation, honest limitations and reproducible project documentation.*
+[GitHub](https://github.com/suhanityagirobotics) · [LinkedIn](https://www.linkedin.com/in/suhanityagi06/)
