@@ -30,11 +30,22 @@ The written report includes screenshots of all five tasks. The individual image 
 
 If the original files are available and can be shared, they can be added here:
 
-- `media/01-follow-me-recording.jpg`
-- `media/02-mapfabric-map-cleaning.jpg`
-- `media/03-roadeditor-navigation-zones.jpg`
-- `media/04-mission-editor-route.jpg`
-- `media/05-autonomous-mission-run.jpg`
+## Photos
+
+### 1. Recording the laboratory
+![SHERPA-B Follow-me recording](media/01-follow-me-recording.jpg)
+
+### 2. Preparing the map
+![MapFabric map cleaning](media/02-mapfabric-map-cleaning.jpg)
+
+### 3. Setting navigation zones
+![RoadEditor navigation zones](media/03-roadeditor-navigation-zones.jpg)
+
+### 4. Creating the mission
+![Mission Editor route](media/04-mission-editor-route.jpg)
+
+### 5. Autonomous operation
+![SHERPA-B autonomous mission](media/05-autonomous-mission-run.jpg)`
 
 The report does not include a ROS package or a separate source-code implementation for this work.
 
