@@ -46,14 +46,36 @@ END
 
 ## Photos and videos
 
-The images on this page show the pendant, taught positions, the planned path and the robot drawing. The repository also contains `yaskawa-readme-media.zip` with supporting images.
+The photos below are from the laboratory session and show the pendant settings, robot movement, planned drawing path and pen setup.
+
+### Programming pendant
+
+![Yaskawa pendant job screen](Screenshot%202026-12-22%20165023.png)
+
+![Yaskawa taught position screen](Screenshot%202026-12-22%20165103.png)
+
+### Robot movement and trajectory
+
+![Yaskawa robot motion sequence](Screenshot%202026-12-22%20165127.png)
+
+![Drawing trajectory sketch](Screenshot%202026-12-22%20165152.png)
+
+![Trajectory waypoints on the whiteboard](Screenshot%202026-12-22%20165207.png)
+
+### Tool setup and trajectory execution
+
+![Pen and gripper setup](Screenshot%202026-12-22%20165221.png)
+
+![Yaskawa robot during trajectory programming](Screenshot%202026-12-22%20165236.png)
+
+![Yaskawa robot trajectory execution](Screenshot%202026-12-22%20165252.png)
+
+### Videos
 
 - [Initial robot motion tests](https://drive.google.com/file/d/1BR1xvggE9YbUYMZSzrqOmBztmmvztFzF/view?usp=sharing)
 - [Trajectory and pen setup](https://drive.google.com/file/d/19FmE50R0b7R_Ce6cnfiNJ0-FQ5aauWDk/view?usp=sharing)
 - [Trajectory execution – video 1](https://drive.google.com/file/d/1Du5d_vrtArRHg0ZRCSwClFBJ3O4jSZSn/view?usp=sharing)
 - [Trajectory execution – video 2](https://drive.google.com/file/d/1M2pmtS5bTyQ2_HO2_kS00QbZXCGMJ1sX/view?usp=sharing)
-
-The archive still needs to be extracted into individual files if the project is to be fully self-contained in GitHub.
 
 This was part of the group laboratory work documented in the compiled course report. The Yaskawa project page describes the work and the available evidence; the robot's taught position data remains on the controller.
 
