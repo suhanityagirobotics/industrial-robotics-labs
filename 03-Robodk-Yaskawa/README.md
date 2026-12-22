@@ -47,16 +47,20 @@ python -m pip install numpy
 python tcp_calibration_demo.py
 ```
 
-## Video
+## Videos
 
-The simulation video is stored in this repository. GitHub does not play an MP4 committed as a normal repository file directly inside the README. Open the file page below and use **Download** to save and play it locally:
+### RoboDK simulation
 
+The simulation MP4 is uploaded as a GitHub-hosted video attachment, so GitHub can display it inline:
 
 https://github.com/user-attachments/assets/ac1961a1-98d9-413a-930f-c9d15049badb
 
+The original [SIMULATION.mp4 file](https://github.com/suhanityagirobotics/industrial-robotics-labs/raw/refs/heads/main/03-Robodk-Yaskawa/SIMULATION.mp4) is also kept in the repository as a downloadable copy.
 
+### Robot running the program
 
-To show an inline player in this README, the video must also be uploaded through GitHub's README editor so GitHub generates a hosted video-asset URL.
+[Open the robot demonstration video](https://github.com/user-attachments/assets/cf40b3e2-8d21-4763-b986-6b2c187411ea)
+
 
 Before running an exported program, check the robot model, active tool, work frame, target positions, speed, collision clearance and safety setup. The JBI coordinates in this repository should not be treated as ready-to-run positions.
 
