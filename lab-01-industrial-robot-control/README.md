@@ -75,10 +75,9 @@ The motion sequence used `MOVJ`, `MOVL` and `MOVC` instructions, with timers for
 
 ![Yaskawa robot trajectory execution](yaskawa/Screenshot%202026-12-22%20165252.png)
 
-### Yaskawa additional lab images
-
 ### Videos
 
+#### Yaskawa Motoman – Robot Demonstrations
 
 **Video 1 – Initial Robot Motion and Jogging**
 
@@ -95,7 +94,6 @@ The motion sequence used `MOVJ`, `MOVL` and `MOVC` instructions, with timers for
 **Video 4 – Robot Trajectory Execution (Second Demonstration)**
 
 [▶ Watch Video 4](https://github.com/user-attachments/assets/b6f2ffc3-1958-49e1-8778-f69d0220b0be)
-
 
 ## Main topics covered
 
