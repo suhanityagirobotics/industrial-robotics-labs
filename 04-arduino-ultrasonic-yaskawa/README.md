@@ -64,7 +64,7 @@ Key settings:
 
 ## Yaskawa robot-side job
 
-The repository includes [SENSOR_TRIGGER_job_excerpt.txt](robot-side/SENSOR_TRIGGER_job_excerpt.txt), based on the robot program shown in the laboratory report.
+The repository includes [SENSOR_TRIGGER_job_excerpt.txt](robot-side/SENSOR_TRIGGER_job_excerpt.txt), a reference excerpt transcribed from the robot program shown in the laboratory report. It is not a complete controller upload package.
 
 The job waits for IN#(1) to turn ON, moves from waiting position P001 to working position P002, pauses for one second, returns to P001, waits for the input to turn OFF, and repeats.
 
