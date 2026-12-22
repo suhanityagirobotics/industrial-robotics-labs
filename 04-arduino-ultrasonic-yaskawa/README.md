@@ -1,93 +1,99 @@
-# Ultrasonic Sensor + Relay Trigger for a Yaskawa Robot
+# Lab 02 · Ultrasonic Sensor Integration with a Yaskawa Robot
 
-An Arduino Uno reads an HC-SR04 ultrasonic distance sensor and switches a 5V relay when an object comes closer than a set distance. The relay is wired to a digital input of the Yaskawa robot controller, so putting a hand near the sensor makes the robot start its movement.
+**Focus:** reading distance with an Arduino Uno and HC-SR04 ultrasonic sensor, switching a relay at a distance threshold, and using the relay contact as a general-purpose digital input to trigger a Yaskawa robot job.
 
-## Demo Video
-https://github.com/user-attachments/assets/2f8f2e07-3dcf-4e49-aadc-cd42524b0de7
+## System overview
 
+The system converts a distance measurement into a simple ON/OFF signal:
 
+~~~text
+HC-SR04 sensor → Arduino Uno → 5 V relay → Yaskawa 24 V digital input
+                                                  ↓
+                                      Yaskawa INFORM job
+~~~ 
 
-## How It Works
-
-1. The Arduino sends a 10 µs pulse on the sensor's TRIG pin.
-2. The sensor returns an echo pulse. Its length is measured with `pulseIn()` and converted to centimetres (speed of sound 0.0343 cm/µs, divided by 2 for the round trip).
-3. If the distance is **20 cm or less**, the relay switches ON. If it is farther, or no echo is received, the relay switches OFF.
-4. The relay contacts close a digital input on the robot controller, and the robot program starts its movement.
-5. This repeats every 100 ms, and the distance is printed to the Serial Monitor at 9600 baud.
+The relay provides electrical separation between the Arduino-side circuit and the robot-controller input circuit. This is a general-purpose trigger demonstration, not a personnel-safety system.
 
 ## Hardware
 
-| Part | Notes |
-|------|-------|
-| Arduino Uno | Powered and programmed over USB from a laptop |
-| HC-SR04 ultrasonic sensor | 5V, TRIG and ECHO pins |
-| 1-channel 5V relay module | Switches the robot input |
-| Breadboard and jumper wires | |
-| Yaskawa robot and controller | Receives the relay signal on a digital input |
+| Component | Purpose |
+|---|---|
+| Arduino Uno | Reads the sensor and controls the relay |
+| HC-SR04 | Ultrasonic distance measurement |
+| 1-channel 5 V relay module | Switches the robot input circuit |
+| Breadboard and jumper wires | Prototype connections |
+| Yaskawa Motoman controller | Receives the input and starts the motion job |
 
 ## Wiring
 
 | HC-SR04 | Arduino Uno |
-|---------|-------------|
-| VCC | 5V |
+|---|---|
+| VCC | 5 V |
 | GND | GND |
 | TRIG | D11 |
 | ECHO | D10 |
 
-| Relay module | Connected to |
-|--------------|--------------|
-| VCC | Arduino 5V |
-| GND | Arduino GND |
+| Relay module | Connection |
+|---|---|
+| VCC / GND | Arduino 5 V / GND |
 | IN | Arduino D7 |
-| COM / NO contacts | Robot controller digital input (input no. X) |
+| COM / NO contacts | General-purpose Yaskawa controller input circuit |
 
-## Settings in the Code
+The laboratory report identifies the robot input as IN#(1), with the relay contact wired in the controller's 24 V input circuit. Confirm the actual terminal assignment and electrical ratings on the physical controller before connecting hardware.
 
-| Setting | Value | Meaning |
-|---------|-------|---------|
-| `TRIG_PIN` | 11 | Sensor trigger pin |
-| `ECHO_PIN` | 10 | Sensor echo pin |
-| `RELAY_PIN` | 7 | Relay signal pin |
-| `DISTANCE_CM` | 20 | Relay switches ON at or below this distance |
-| `RELAY_ACTIVE_LOW` | false | Set to `true` if the relay turns ON with a LOW signal |
+## Arduino implementation
 
-## Robot Side
+The sketch is [relay.ino](relay.ino).
 
-When the relay closes, the robot input turns ON and the robot program runs its movement. (Describe the robot program here: which input it reads and what motion it performs.)
+1. Arduino sends a 10 µs trigger pulse.
+2. The HC-SR04 echo duration is measured with pulseIn().
+3. Distance is calculated as duration × 0.0343 / 2 in centimetres.
+4. If the measured distance is 20 cm or less, the relay turns ON.
+5. If the object is farther away or no echo is received before the timeout, the relay turns OFF.
+6. The loop repeats every 100 ms and prints distance readings over Serial at 9600 baud.
 
-## Photos
+Key settings:
 
-**Components before assembly** (the final setup uses the 1-channel relay)
+| Setting | Value |
+|---|---:|
+| TRIG_PIN | 11 |
+| ECHO_PIN | 10 |
+| RELAY_PIN | 7 |
+| DISTANCE_CM | 20 cm |
+| RELAY_ACTIVE_LOW | false |
 
-![Components](components.jpeg)
+## Yaskawa robot-side job
 
-**Sensor wires on the Arduino (pins 11 and 10)**
+The repository includes [SENSOR_TRIGGER.JBI](robot-side/SENSOR_TRIGGER.JBI), based on the robot program shown in the laboratory report.
 
-![Arduino pins](arduino-pins.jpeg)
+The job waits for IN#(1) to turn ON, moves from waiting position P001 to working position P002, pauses for one second, returns to P001, waits for the input to turn OFF, and repeats.
 
-**HC-SR04 sensor wiring (VCC, Trig, Echo, GND)**
+P001 and P002 are taught positions stored on the controller. They are not universal coordinates and must be retaught/verified for the actual cell.
 
-![Sensor wiring](sensor-wiring.jpeg)
+## Evidence
 
-**Complete setup connected to the robot I/O**
+- [Components](components.jpeg)
+- [Arduino pin connections](arduino-pins.jpeg)
+- [Sensor wiring](sensor-wiring.jpeg)
+- [Complete setup](full-setup.jpeg)
+- [Hand detection test](hand-test.jpeg)
+- [Demonstration video](https://github.com/user-attachments/assets/2f8f2e07-3dcf-4e49-aadc-cd42524b0de7)
 
-![Full setup](full-setup.jpeg)
+## Results documented in the laboratory
 
-**Testing with a hand near the sensor**
+The report states that the sensor readings appeared in the Serial Monitor, the relay switched when an object came within the 20 cm threshold, and the Yaskawa controller received the signal and started the programmed motion.
 
-![Hand test](hand-test.jpeg)
+## Engineering considerations and limitations
 
-## Safety Notes
+- A single threshold can cause rapid ON/OFF switching when the measured distance fluctuates near 20 cm. The report proposes hysteresis (for example, ON below 18 cm and OFF above 22 cm) or averaging measurements as improvements.
+- The relay carries only a binary state; it does not transmit the measured distance to the robot.
+- The sketch uses a configurable active-low setting because relay modules differ.
+- The controller-side job depends on the correct input mapping and taught positions.
 
-- The relay is used only as a switch contact for a general-purpose digital input. Do not connect it to safety circuits such as the E-stop or safety fence.
-- Any object within range triggers the robot, so keep clear of its working area while testing and start at low speed.
+## Safety
 
-## Files
+The relay must only switch a suitable general-purpose input. Do not connect this prototype to an emergency stop, safety fence or other safety-rated circuit. Validate the wiring and program under the laboratory's safety procedure, with the robot in a controlled area and at a reduced test speed.
 
-- `ultrasonic_relay/ultrasonic_relay.ino` – Arduino sketch
-- `components.jpeg`, `arduino-pins.jpeg`, `sensor-wiring.jpeg`, `full-setup.jpeg`, `hand-test.jpeg` – photos
-- `demo.mp4` – demo video
+## Source
 
-## Author
-
-Suhani
+Based on the external-sensor integration section of the compiled *Robots, Intelligent Automation* laboratory report (Lab 02, report pages 16–23).
