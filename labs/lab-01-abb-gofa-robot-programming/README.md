@@ -1,39 +1,47 @@
-# Lab 01 – ABB GoFa CRB 15000
+# Lab 01 – ABB GoFa CRB 15000 Robot Programming
 
-In this part of the lab, our group worked with an ABB GoFa CRB 15000 collaborative robot. We used the FlexPendant to jog the robot, teach positions and write RAPID programs.
+In this part of the laboratory, our group worked with an ABB GoFa CRB 15000 collaborative robot. We used the FlexPendant to jog the robot, teach target positions, adjust movement speed and write RAPID routines.
 
-## Equipment
+## Equipment and software
 
-- ABB GoFa CRB 15000
+- ABB GoFa CRB 15000 collaborative robot
 - OmniCore controller and FlexPendant
 - Gripper and cube
-- ABB RAPID
+- ABB RAPID programming language
 
 ![ABB GoFa laboratory setup](abb_gofa_setup.jpg)
 
 ## Exercises
 
-We worked through the following tasks:
+The practical work included:
 
 - Jogging the robot in axis and linear modes.
-- Teaching and editing target positions.
+- Teaching and editing target positions using the FlexPendant.
 - Comparing different movement speeds.
-- Repeating movements using a `FOR` loop and a `WHILE TRUE` loop.
-- Opening and closing the gripper.
-- Moving the tool along a triangle and a square.
-- Picking up a cube, moving it around a square path and placing it down.
+- Repeating movements with a `FOR` loop and a `WHILE TRUE` loop.
+- Testing gripper open and close procedures.
+- Moving the tool through triangular and square paths.
+- Picking up a cube, carrying it around a square path and placing it down.
 
-## Program files
+## RAPID program files
 
-| File | What it contains |
+| File | Purpose |
 |---|---|
-| [speed_demo.mod](speed_demo.mod) | Movement at different speeds |
-| [infinite_loop.mod](infinite_loop.mod) | Repeated movement using a `WHILE TRUE` loop |
-| [pick_and_place.mod](pick_and_place.mod) | Gripper test, shape movement and pick-and-place routines |
+| [speed_demo.mod](speed_demo.mod) | Demonstrates movement at different speeds. |
+| [infinite_loop.mod](infinite_loop.mod) | Shows repeated movement using a `WHILE TRUE` loop. |
+| [pick_and_place.mod](pick_and_place.mod) | Contains gripper, shape movement and pick-and-place routines. |
 
-## Photos
+The programs demonstrate RAPID concepts including `robtarget` data, `MoveJ`, speed and zone parameters, loops, `WaitTime` and procedures.
 
-![Gripper holding the cube](abb_gofa_gripper_cube.jpg)
+**Code limitations:** The target data in these files is shortened with `...` in places, and the gripper procedures `AOpenGripper` and `ACloseGripper` depend on a separate module that is not included. The files are for reviewing the program structure, not complete controller-ready packages. The pick-and-place listing also contains a home-position naming mismatch between the declared target and the one referenced in `main()`. These details should be resolved before any controller use.
+
+## Laboratory photos
+
+### Robot setup and gripper exercise
+
+![ABB GoFa gripper holding a cube](abb_gofa_gripper_cube.jpg)
+
+### FlexPendant jogging and programming
 
 ![Jog settings on the FlexPendant](pendant_jog_settings.jpg)
 
@@ -41,17 +49,13 @@ We worked through the following tasks:
 
 ![Target positions on the FlexPendant](pendant_program_targets.jpg)
 
-![Speed demonstration](pendant_speed_demo.jpg)
+![Speed demonstration on the FlexPendant](pendant_speed_demo.jpg)
 
-There is also a [files.zip](files.zip) archive with additional lab material. It has not yet been unpacked into separate images in this folder.
+The [files.zip](files.zip) archive contains additional laboratory material.
 
-## RAPID notes
+## Safety and practical notes
 
-The programs use target data (`robtarget`), `MoveJ`, speed and zone data, loops, `WaitTime` and procedures.
-
-Some target configuration values in the report are shortened, and the gripper procedures `AOpenGripper` and `ACloseGripper` depend on another module that is not included. The files are useful for reviewing the program structure, but they are not a complete controller package.
-
-Check the target positions, tool, payload, gripper, workspace and safety settings before running any program on a real robot.
+These code excerpts are documentation of the laboratory exercises. Before running any program on a real robot, verify the complete target data, active tool, payload, gripper I/O mapping, workspace, speed limits and safety configuration. Test at an appropriate reduced speed and follow the laboratory's operating procedures.
 
 This was group laboratory work. The compiled report lists Hanae Belahsen, Mithil Vaishnav, Reese Larrauri and Suhani Tyagi as the group members.
 
