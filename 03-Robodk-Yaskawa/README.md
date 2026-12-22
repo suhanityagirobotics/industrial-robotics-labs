@@ -51,7 +51,10 @@ python tcp_calibration_demo.py
 
 The simulation video is stored in this repository. GitHub does not play an MP4 committed as a normal repository file directly inside the README. Open the file page below and use **Download** to save and play it locally:
 
-[Open / download RoboDK simulation (SIMULATION.mp4)](https://github.com/suhanityagirobotics/industrial-robotics-labs/blob/main/03-Robodk-Yaskawa/SIMULATION.mp4)
+
+https://github.com/user-attachments/assets/ac1961a1-98d9-413a-930f-c9d15049badb
+
+
 
 To show an inline player in this README, the video must also be uploaded through GitHub's README editor so GitHub generates a hosted video-asset URL.
 
