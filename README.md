@@ -9,7 +9,7 @@ This repository documents university laboratory projects and the engineering wor
 
 | Featured project | Engineering focus | Evidence in this repository |
 |---|---|---|
-| [Sensor-triggered Yaskawa robot · Lab 02](04-arduino-ultrasonic-yaskawa/README.md) | Arduino Uno, HC-SR04, relay interface, 24 V digital input and robot-side INFORM job | Arduino sketch, wiring/setup photographs, Yaskawa job and demonstration |
+| [Sensor-triggered Yaskawa robot · Lab 02](04-arduino-ultrasonic-yaskawa/README.md) | Arduino Uno, HC-SR04, relay interface, 24 V digital input and robot-side INFORM job | Arduino sketch, wiring/setup photographs, Yaskawa job excerpt and demonstration |
 | [Robot Tic-Tac-Toe · Lab 05](02-yaskawa-robot-programming/README.md) | INFORM job structure, board-state logic, win/block decisions and pen trajectory execution | Four job files, robot photographs and demonstration video |
 | [RoboDK offline programming · Lab 03](03-Robodk-Yaskawa/README.md) | Offline programming, TCP calibration, work frames, simulation and JBI export | Generated Yaskawa job, RoboDK screenshot and a runnable synthetic TCP-calibration example |
 | [SHERPA-B mobile robot · Lab 04](lab-04-sherpa-b/README.md) | LiDAR mapping, map preparation, navigation zones and autonomous missions | Five-step workflow documented; standalone media and map/mission files are still to be uploaded |
