@@ -1,82 +1,51 @@
-# Lab 03 · RoboDK Offline Programming and Robotic Cell Preparation
+# Lab 03 – Offline Programming in RoboDK
 
-**Focus:** creating an offline robot program, defining the pen tool and paper reference frame, simulating a trajectory and preparing the real Yaskawa cell for execution.
+In this lab, our group used RoboDK to create a drawing path for a Yaskawa Motoman HP6. We set up the robot and pen tool in the software, created targets, simulated the path and exported a Yaskawa job.
 
-This page distinguishes the files currently checked into GitHub from the wider workflow described in the compiled laboratory report.
+## Files in this folder
 
-## Project at a glance
+- [SUHANI.JBI](SUHANI.JBI) – the Yaskawa job exported from RoboDK.
+- [robodk.png](robodk.png) – screenshot of the RoboDK work.
+- [tcp_calibration_demo.py](tcp_calibration_demo.py) – Python example of the TCP calculation described below.
 
-| Item | Repository evidence |
-|---|---|
-| Robot model in exported job | Yaskawa Motoman HP6 |
-| Software documented | RoboDK 6.2.2 |
-| Exported job | SUHANI.JBI |
-| Tool in the checked-in JBI | Tool 9 |
-| Coordinate type in the checked-in JBI | BASE / Cartesian |
-| Targets in the checked-in JBI | Five Cartesian targets |
-| Screenshot | robodk.png |
-| TCP calculation example | tcp_calibration_demo.py (synthetic data only) |
+## Work carried out
 
-## Files currently included
+1. Added the Yaskawa Motoman model in RoboDK.
+2. Defined the pen tool and its tool centre point (TCP).
+3. Set up a reference frame on the paper.
+4. Created five Cartesian targets for the path.
+5. Simulated the robot movement.
+6. Exported the program using the Motoman post processor.
+7. Calibrated the pen TCP and taught a user frame on the real robot before testing.
 
-- [SUHANI.JBI](SUHANI.JBI) — Yaskawa INFORM job generated from RoboDK.
-- [robodk.png](robodk.png) — RoboDK station/simulation screenshot.
-- [tcp_calibration_demo.py](tcp_calibration_demo.py) — educational NumPy example of least-squares TCP calibration using synthetic pose data.
+The lab report describes the TCP calibration using five positions where the pen tip touches the same fixed point. It also describes teaching the paper frame with three points: ORG, XX and XY.
 
-## Offline programming workflow documented in the laboratory
+## About the JBI file
 
-1. Load the Yaskawa robot model into RoboDK.
-2. Define the pen tool and its tool centre point (TCP).
-3. Define a reference frame on the paper.
-4. Create Cartesian targets for the drawing path.
-5. Build and simulate the motion program.
-6. Generate a Yaskawa INFORM/JBI program with the Motoman post processor.
-7. Calibrate the real pen TCP and teach the paper user frame on the robot.
-8. Test the generated job at low speed before normal operation.
+The checked-in [SUHANI.JBI](SUHANI.JBI) contains five Cartesian targets, uses Tool 9 and declares BASE coordinates. It starts with a joint move and then uses linear moves.
 
-The laboratory report describes a five-pose reference-point TCP calibration and a three-point paper user frame (ORG, XX, XY). It also explains why the real controller's TCP and user frame must match the offline station.
+There is a difference between this file and the example listing in the report. The report's listing shows Tool 4, USER 1 and seven targets (including approach and lift positions). I have not assumed that these are the same export. The station file and the final controller settings still need to be checked against the version used for the physical demonstration.
 
-## Checked-in JBI program
+## TCP calculation example
 
-The current SUHANI.JBI file declares five Cartesian targets (C00000–C00004), uses Tool 9 and BASE coordinates, and executes an initial joint move followed by linear moves.
+The Python file demonstrates the least-squares calculation using generated test poses. It uses a known 150 mm tool offset so the result can be checked. These are synthetic values, not measurements from the laboratory robot.
 
-The target coordinates and motion sequence are contained in the JBI file itself. They are nominal exported coordinates and should not be treated as safe operating positions without controller-side verification.
+To run it:
 
-## Important distinction between the report and the uploaded export
-
-The compiled laboratory report's illustrative generated-job listing describes a different configuration: USER 1, TOOL 4 and approach/pen-down/lift positions spanning C00000–C00006. The checked-in SUHANI.JBI instead declares five targets, TOOL 9 and BASE coordinates.
-
-I have kept this distinction explicit rather than presenting the repository file as an exact copy of the report listing. Confirm which export was used for the final physical demonstration before merging or replacing either artifact.
-
-## TCP calibration example
-
-Run the educational example with:
-
-~~~bash
+```bash
 python -m pip install numpy
 python tcp_calibration_demo.py
-~~~
+```
 
-The example generates synthetic flange poses for a known 150 mm tool offset and solves the least-squares system. It demonstrates the mathematics described in the report; the data are not measured from the real Yaskawa robot and must not be used as its actual tool data.
-
-## Demonstration evidence
-
-The earlier project notes reference simulation and real-robot demonstration videos:
+## Videos
 
 - [RoboDK simulation](https://github.com/user-attachments/assets/cab5173f-cf32-4f37-8c7e-8c63767e88f1)
-- [Real robot demonstration](https://github.com/user-attachments/assets/cf40b3e2-8d21-4763-b986-6b2c187411ea)
+- [Robot running the program](https://github.com/user-attachments/assets/cf40b3e2-8d21-4763-b986-6b2c187411ea)
 
-## Evidence still to add
+## Still to add
 
-- The native RoboDK station file (.rdk), if available.
-- A standalone simulation recording in the repository.
-- The final TCP value and user-frame details recorded from the controller, if they can be shared.
-- A clear note confirming whether the checked-in SUHANI.JBI is the same export used in the physical test.
+The native RoboDK station file (.rdk), if available, and a video file stored directly in this folder would make it easier for someone else to open and review the work.
 
-## Safety and reproducibility
+Before running an exported program, check the robot model, active tool, work frame, target positions, speed, collision clearance and safety setup. The JBI coordinates in this repository should not be treated as ready-to-run positions.
 
-Before running any exported program, verify the robot model, controller/post-processor compatibility, active tool, user/base frame, payload, target reachability, collision clearance, speed and safeguarding. Test in teach mode at a suitably reduced speed under the laboratory's operating procedure.
-
-## Source
-
-Based on the RoboDK and robotic-cell preparation section of the compiled *Robots, Intelligent Automation* laboratory report (Lab 03, report pages 24–31).
+*Based on Lab 03 of the VILNIUS TECH Robots, Intelligent Automation laboratory report.*
