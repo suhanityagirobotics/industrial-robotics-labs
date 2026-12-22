@@ -78,7 +78,9 @@ The motion sequence used `MOVJ`, `MOVL` and `MOVC` instructions, with timers for
 ### Yaskawa additional lab images
 
 ### Videos
-https://github.com/user-attachments/assets/ec0e5351-934d-4920-86e0-e64b86ef28da
+https://github.com/user-attachments/assets/02969596-4368-4202-b4d3-1e7b88da15d1
+
+
 
 
 - [Trajectory and pen setup](https://drive.google.com/file/d/19FmE50R0b7R_Ce6cnfiNJ0-FQ5aauWDk/view?usp=sharing)
