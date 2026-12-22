@@ -27,19 +27,19 @@ We updated the robot, switched it to Autonomous mode, localised it on the map an
 ## Photos
 
 ### 1. Recording the laboratory
-![SHERPA-B Follow-me recording](media/01-follow-me-recording.jpg)
+![SHERPA-B Follow-me recording](01-follow-me-recording.jpg)
 
 ### 2. Preparing the map
-![MapFabric map cleaning](media/02-mapfabric-map-cleaning.jpg)
+![MapFabric map cleaning](02-mapfabric-map-cleaning.jpg)
 
 ### 3. Setting navigation zones
-![RoadEditor navigation zones](media/03-roadeditor-navigation-zones.jpg)
+![RoadEditor navigation zones](03-roadeditor-navigation-zones.jpg)
 
 ### 4. Creating the mission
-![Mission Editor route](media/04-mission-editor-route.jpg)
+![Mission Editor route](04-mission-editor-route.jpg)
 
 ### 5. Autonomous operation
-![SHERPA-B autonomous mission](media/05-autonomous-mission-run.jpg)
+![SHERPA-B autonomous mission](05-autonomous-mission-run.jpg)
 
 The report does not include a ROS package or a separate source-code implementation for this work.
 
