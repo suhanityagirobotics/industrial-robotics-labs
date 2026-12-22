@@ -79,7 +79,6 @@ The motion sequence used `MOVJ`, `MOVL` and `MOVC` instructions, with timers for
 
 ### Videos
 
-#### Yaskawa Motoman – Robot Demonstrations
 
 **Video 1 – Initial Robot Motion and Jogging**
 
