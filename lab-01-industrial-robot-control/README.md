@@ -78,8 +78,9 @@ The motion sequence used `MOVJ`, `MOVL` and `MOVC` instructions, with timers for
 ### Yaskawa additional lab images
 
 ### Videos
+https://github.com/user-attachments/assets/ec0e5351-934d-4920-86e0-e64b86ef28da
 
-- [Initial robot motion tests](https://drive.google.com/file/d/1BR1xvggE9YbUYMZSzrqOmBztmmvztFzF/view?usp=sharing)
+
 - [Trajectory and pen setup](https://drive.google.com/file/d/19FmE50R0b7R_Ce6cnfiNJ0-FQ5aauWDk/view?usp=sharing)
 - [Trajectory execution – video 1](https://drive.google.com/file/d/1Du5d_vrtArRHg0ZRCSwClFBJ3O4jSZSn/view?usp=sharing)
 - [Trajectory execution – video 2](https://drive.google.com/file/d/1M2pmtS5bTyQ2_HO2_kS00QbZXCGMJ1sX/view?usp=sharing)
