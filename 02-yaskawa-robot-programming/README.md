@@ -1,80 +1,86 @@
-# Robot Tic-Tac-Toe (Yaskawa, INFORM)
+# Lab 05 · Yaskawa Robot Tic-Tac-Toe
 
-A Yaskawa robot arm that plays tic-tac-toe against a human on a whiteboard. The robot holds a marker and draws its **O** in the chosen cell. All game logic is written directly in Yaskawa **INFORM** on the robot controller, with no PC or external program involved.
+**Focus:** an industrial robot that selects a cell on a 3×3 board using rule-based logic, then moves a pen through taught points to draw its mark.
 
-![Robot at the whiteboard](./Robot%20at%20the%20whiteboard.jpeg)
+This is the most integrated robot-programming exercise in the portfolio: it combines controller variables, conditional logic, reusable jobs and physical robot motion.
 
-![Robot drawing a circle](./Robot%20drawing%20a%20circle.png)
-## Hardware
+## Demonstration
 
-- Yaskawa [robot model] with Smart Pendant
-- Custom pen holder on the end effector
-- Whiteboard with a hand-drawn 3x3 grid
+[Watch the Yaskawa Tic-Tac-Toe demonstration](https://github.com/user-attachments/assets/f365bfa8-9296-4619-a316-7953f1ab3f37)
 
-## How it works
+The repository also includes photographs of the robot at the whiteboard and drawing a mark.
 
-The board is stored in byte variables `B015`–`B023`:
+## System
 
-```
- 1 | 2 | 3        B015 | B016 | B017
----+---+---       -----+------+-----
- 4 | 5 | 6        B018 | B019 | B020
----+---+---       -----+------+-----
- 7 | 8 | 9        B021 | B022 | B023
-```
+- Yaskawa industrial robot arm with controller and Smart Pendant
+- Yaskawa INFORM job language
+- Pen holder mounted on the robot end effector
+- Whiteboard with a manually updated 3×3 grid
 
-| Value | Meaning |
-|-------|---------|
-| `0`   | empty cell |
-| `1`   | human mark |
-| `4`   | robot mark |
+## Board representation
 
-Other variables:
+The nine cells are represented by byte variables B015–B023, numbered left-to-right and top-to-bottom.
 
-| Variable | Purpose |
-|----------|---------|
-| `B024` | cell chosen for the robot's move (1–9), `0` = no move / board full |
-| `B027` | scratch: sum of the three cells in the line being checked |
-| `B028` | target sum: `8` = look for a winning move, `2` = look for a block |
+| Cell | Controller variable | Meaning |
+|---:|---|---|
+| 1–9 | B015–B023 | 0 = empty, 1 = human mark, 4 = robot mark |
+| Selected cell | B024 | Cell number for the robot's next move |
+| Line sum | B027 | Temporary sum while checking a row, column or diagonal |
+| Target sum | B028 | 8 = robot win check; 2 = human threat/block check |
 
-### Strategy
+## Decision logic
 
-Because marks are `1` and `4`, a line sums to **8** only when it has two robot marks and one empty cell (robot can win), and to **2** only when it has two human marks and one empty cell (robot must block). The robot picks a move in this order:
+The controller follows a simple priority strategy:
 
-1. **Win**: complete any line it already has two in
-2. **Block**: stop any line the human has two in
-3. **Fallback priority**: center (5), corners (1, 3, 7, 9), then edges (2, 4, 6, 8)
+1. **Win:** check whether two robot marks and one empty cell form a line (sum = 8).
+2. **Block:** if no winning move exists, check whether two human marks and one empty cell form a line (sum = 2).
+3. **Choose a free cell:** centre first, then corners, then edges.
 
-### Jobs
+The win/block routine checks all eight possible lines: three rows, three columns and two diagonals. If the board is full, the selected-cell variable remains zero and the robot does not draw.
 
-| Job | Role |
-|-----|------|
-| [`TTT-TURN`](jobs/TTT-TURN.txt) | Entry point for one robot turn: decide, then draw |
-| [`TTT-1`](jobs/TTT-1.txt) | Decision logic: win, block, then fallback priority |
-| [`TTT-WB`](jobs/TTT-WB.txt) | Checks all 8 lines for the sum in `B028`, writes the move to `B024` and the robot's mark to the board |
-| [`TTT-MOVE`](jobs/TTT-MOVE.txt) | Moves to the cell in `B024` and draws the mark (6 taught points per cell, `P001`–`P054`; `P000` is home) |
+## INFORM job structure
 
-Call flow: `TTT-TURN` → `TTT-1` → `TTT-WB` (win, then block) → `TTT-MOVE`.
+| File | Role |
+|---|---|
+| [TTT-TURN.txt](jobs/TTT-TURN.txt) | Entry job in the repository: calls the decision job and then the motion job |
+| [TTT-1.txt](jobs/TTT-1.txt) | Selects a move using win, block and fallback priority |
+| [TTT-WB.txt](jobs/TTT-WB.txt) | Checks board lines and updates the selected cell |
+| [TTT-MOVE.txt](jobs/TTT-MOVE.txt) | Executes the taught pen trajectory for the selected cell |
 
-## Running it
+The code is intentionally split into decision and motion jobs, which makes the logic easier to inspect separately from the robot path.
 
-1. Mark the human's move on the board variables (`B015`–`B023` = `1`)
-2. Run job `TTT-TURN`
-3. The robot picks its cell and draws an O
+## Motion implementation
 
-## Video Demonstration
+The motion job first moves to the home position P000. It then uses the selected cell number to choose the corresponding group of six linear-motion points. Across nine cells, this requires 54 taught points (P001–P054). After drawing, the robot returns to its home position.
 
-https://github.com/user-attachments/assets/f365bfa8-9296-4619-a316-7953f1ab3f37
+The taught coordinates are stored on the physical controller and are not included as portable position data in this repository. A new board/robot setup therefore requires the positions to be taught and validated again.
 
+## What this demonstrates
 
+- Structuring a robot task into multiple INFORM jobs
+- Using byte variables to represent a simple game state
+- Implementing rule-based decisions with conditional instructions
+- Checking rows, columns and diagonals
+- Connecting decision logic to position-dependent robot motion
+- Executing a physical drawing task with a pen-mounted end effector
 
-## Notes
+## Known limitations and next improvements
 
-- The `.txt` files here are the INFORM instructions only. Taught positions (`P000`–`P054`) are stored in the controller and depend on where the board sits relative to the robot, so re-teach them for a new setup.
-- Board reset (clearing `B015`–`B023` between games) is not included.
+- The human's move is entered manually into the controller variables; there is no camera-based board detection.
+- The strategy checks immediate wins and blocks but does not search the full game tree, so it is not guaranteed to play optimally.
+- The taught positions are fixed to the laboratory board placement.
+- A full reset routine is not included in the documented program.
 
-## Possible improvements
+Possible next steps are a minimax decision strategy, automatic board-state detection with a camera, and a calibration method that adapts the drawing points to a changed board position.
 
-- Detect the human's move automatically (camera or vision)
-- Full minimax instead of the win/block/priority heuristic
-- Draw the grid and an X for the human
+## Naming note
+
+The compiled laboratory report calls the main job TTT-RUN in its description, while the repository contains TTT-TURN.txt as the entry job. This README follows the actual filename in the repository. Confirm the job name on the Smart Pendant before documenting it as the final controller name.
+
+## Safety and execution note
+
+The text files explain the job logic but do not include the controller's taught position data. Do not execute them on a robot without verifying all 55 taught positions, the pen TCP, the user frame, payload, speed settings and the safe working area.
+
+## Team context
+
+This was documented as part of the university laboratory work. The compiled report identifies the laboratory group; this page describes the project implementation and available repository evidence without claiming that every team activity was completed individually.
