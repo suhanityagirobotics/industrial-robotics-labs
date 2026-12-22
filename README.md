@@ -11,9 +11,7 @@ Some of the laboratory work was completed in a group. I've kept the project desc
 ### Lab 01 – Industrial robot control
 Worked with an ABB GoFa CRB 15000 and a Yaskawa Motoman robot. The exercises included jogging, teaching positions, changing motion speeds, writing RAPID and INFORM programs, and testing robot movements.
 
-- [Lab overview](lab-01-industrial-robot-control/README.md)
-- [ABB GoFa programs and photos](labs/lab-01-abb-gofa-robot-programming/README.md)
-- [Yaskawa jogging and trajectory work](yaskawa-motoman-control/README.md)
+- [Lab 01 – full documentation, ABB GoFa and Yaskawa Motoman](lab-01-industrial-robot-control/README.md)
 
 ### Lab 02 – Ultrasonic sensor and Yaskawa robot
 An Arduino Uno reads an HC-SR04 sensor and switches a relay when an object is within the set distance. The relay is connected to a general-purpose input on the Yaskawa controller.
