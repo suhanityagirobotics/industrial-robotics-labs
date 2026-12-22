@@ -24,12 +24,6 @@ The mission also has an error block. According to the report, this changes the r
 
 We updated the robot, switched it to Autonomous mode, localised it on the map and started the mission. The report records that the robot visited the points in order, stayed within the movement zone, avoided obstacles and parked at the end.
 
-## Files and photos
-
-The written report includes screenshots of all five tasks. The individual image files and the original map/mission files have not yet been added to this folder.
-
-If the original files are available and can be shared, they can be added here:
-
 ## Photos
 
 ### 1. Recording the laboratory
@@ -45,7 +39,7 @@ If the original files are available and can be shared, they can be added here:
 ![Mission Editor route](media/04-mission-editor-route.jpg)
 
 ### 5. Autonomous operation
-![SHERPA-B autonomous mission](media/05-autonomous-mission-run.jpg)`
+![SHERPA-B autonomous mission](media/05-autonomous-mission-run.jpg)
 
 The report does not include a ROS package or a separate source-code implementation for this work.
 
