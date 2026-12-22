@@ -1,99 +1,71 @@
-# Lab 01 – Part A: ABB GoFa (CRB 15000) Robot Programming
+# Lab 01 · ABB GoFa CRB 15000 Robot Programming
 
-Laboratory work at VILNIUS TECH (course *Robots, Intelligent Automation*) on programming and operating an industrial robot. This folder documents the programs written in RAPID for an ABB GoFa collaborative robot (CRB 15000) with a gripper, using the ABB FlexPendant.
+**Focus:** learning collaborative industrial robot operation and developing RAPID programs for jogging, speed control, repeated motion, gripper operation, geometric trajectories and pick-and-place.
 
-Part B of the same lab (Yaskawa Motoman) is in [`../lab-01-yaskawa-motoman-control`](../lab-01-yaskawa-motoman-control).
+This page documents Part A of the Industrial Robot Control laboratory. The Yaskawa Motoman exercises are documented separately in the [Yaskawa project page](../../yaskawa-motoman-control/README.md).
 
-## Aim
-Learn how industrial robots are controlled and write robot control programs for a robot specified by the teacher.
+## System
 
-## Equipment
-- ABB GoFa (CRB 15000) collaborative robot with OmniCore controller
-- ABB FlexPendant (touchscreen with joystick, emergency stop and program editor)
-- Schunk gripper
-- Grey cube as the object to manipulate
+- ABB GoFa CRB 15000 collaborative robot
+- OmniCore controller and FlexPendant
+- Electric two-finger gripper
+- Cube used for the pick-and-place exercise
+- ABB RAPID programming language
 
-![ABB GoFa robot and the lab setup](abb_gofa_setup.jpg)
+![ABB GoFa laboratory setup](abb_gofa_setup.jpg)
 
-## What I did
-- [x] Learned the pendant controls and safety features: emergency stop button, manual mode, reduced jog speed (25%)
-- [x] Wrote robot control programs in RAPID
-- [x] Changed the movement speed (v5000 and v50 in the speed demo, jog speed in manual mode)
-- [x] Created and used taught target positions (`robtarget`)
-- [x] Jogged the robot in different jog modes (Axis 1-3 and Linear) in the World coordinate system
-- [x] Ran a program in an infinite loop in two ways (`WHILE TRUE DO` and Continuous run mode)
-- [x] Repeated a motion a set number of times (`FOR` loop, 5 repetitions)
-- [x] Controlled the gripper (open and close procedures)
-- [x] Moved the tool along a triangle and along a square in a vertical plane
-- [x] Added pauses of different lengths between movements (`WaitTime` of 1, 2 and 3 seconds)
-- [x] Programmed a pick and place of a cube, carrying it around the square before placing it
+## Work performed
 
-## Programs
-| File | What it does |
-|------|--------------|
-| [speed_demo.mod](speed_demo.mod) | Moves to the home position, then to two taught points at a high speed (v5000) and a low speed (v50) |
-| [infinite_loop.mod](infinite_loop.mod) | Infinite loop with `WHILE TRUE DO`: home → P1 → P2 again and again |
-| [pick_and_place.mod](pick_and_place.mod) | Final program: five-repetition loop, gripper test, triangle, and the pick and place with the cube carried around the square |
+- Practised pendant operation, emergency stop and enabling-device procedures.
+- Jogged the robot in linear and axis jogging modes and used coordinate-system settings.
+- Taught and modified target positions.
+- Compared motion speeds, including v5000 and v50 examples.
+- Programmed repeated motion using a FOR loop and continuous execution using WHILE TRUE / controller run mode.
+- Tested the gripper open/close procedures.
+- Programmed a triangular path and a square path in a vertical plane.
+- Developed a cube pick-and-place sequence with programmed waits.
 
-Position and orientation values are copied from the lab report. The configuration data and external axes of each `robtarget` are shortened to `...`, and `AOpenGripper` / `ACloseGripper` are defined in a separate module that is not included, so the files are for reading, not for loading onto a controller.
+## Program files
 
-### Procedures in `pick_and_place.mod`
-| Procedure | Description |
-|-----------|-------------|
-| `main` | Moves to the home position, then repeats a move to `P1` five times |
-| `grippertest` | Opens the gripper, waits 2 s, closes it, waits 2 s, opens it again |
-| `Shape` | Moves through three taught points (`p1shape` → `P2shape` → `p3shape`) and returns to the first, so the tool follows a closed triangle |
-| `Myprogram` | Goes to the start position, opens the gripper, moves to the pick-up point and closes the gripper on the cube, carries it around `Sq1` → `Sq2` → `sq3` → `Sq4`, moves to `Place`, opens the gripper to release the cube, waits 3 s and closes it again |
+| File | Purpose |
+|---|---|
+| [speed_demo.mod](speed_demo.mod) | Demonstrates movement at different programmed speeds |
+| [infinite_loop.mod](infinite_loop.mod) | Demonstrates a repeated motion using WHILE TRUE |
+| [pick_and_place.mod](pick_and_place.mod) | Contains the main, gripper-test, shape and pick-and-place routines |
 
-The square lies in a vertical plane in front of the robot: `Sq1` (y = 405 mm, z = 828 mm) and `Sq2` (y = 324 mm, z = 482 mm) are on one side, `sq3` (y = 14 mm, z = 482 mm) and `Sq4` (y = 14 mm, z = 736 mm) on the other, so it is about 390 mm wide and 350 mm high. In an earlier version of `Myprogram` the cube was placed through the approach point `Placeapp` above `Place`.
+## Selected evidence
 
-![Gripper holding the cube](abb_gofa_gripper_cube.jpg)
+![ABB GoFa gripper holding a cube](abb_gofa_gripper_cube.jpg)
 
-## Pendant screens
-**Program with the gripper, shape and pick-and-place procedures**
-![Program procedures on the pendant](pendant_program_procedures.jpg)
+![FlexPendant jogging settings](pendant_jog_settings.jpg)
 
-**Target declarations and main procedure**
-![Target declarations on the pendant](pendant_program_targets.jpg)
+![RAPID procedures on the FlexPendant](pendant_program_procedures.jpg)
 
-**Speed demo with the program editor menu**
-![Speed demo on the pendant](pendant_speed_demo.jpg)
+![Target declarations on the FlexPendant](pendant_program_targets.jpg)
 
-**Infinite loop with `WHILE TRUE DO`**
-![Infinite loop on the pendant](pendant_infinite_loop.jpg)
+![Speed demonstration on the FlexPendant](pendant_speed_demo.jpg)
 
-**Jog settings: World coordinate system, Linear jog mode, 25% jog speed**
-![Jog settings on the pendant](pendant_jog_settings.jpg)
+The repository also contains files.zip, an original media archive. Additional pendant and pick-and-place images mentioned in earlier documentation are not all present as individual image files yet; extract and upload them before adding further embedded image links.
 
-## Pick and place
-**The robot picking up the cube**
-![Pick up](pick_and_place_frames.jpg)
+## RAPID concepts used
 
-**One pick-and-place cycle, repeated in a loop**
-![Pick and place loop](pick_and_place_loop_frames.jpg)
+- Target data (robtarget) for taught positions and orientations
+- MoveJ instructions for joint movement
+- Speed data and zone data to control motion speed and corner blending
+- FOR and WHILE loops for repeated motion
+- WaitTime for pauses
+- Procedures for reusable gripper and task routines
 
-## Videos
-- [Gripper test](https://drive.google.com/file/d/1jbja7FtsTGG5MBfxP2oW1oQHFe73fw4p/view?usp=sharing)
-- [Pick and place, part 1](https://drive.google.com/file/d/1J1FQec6KGLvh0UqZkv2wKJN-syBuODGi/view?usp=sharing)
-- [Pick and place, part 2](https://drive.google.com/file/d/1PSrZNjr0iPuLT0fzImwc5xYdlkzBHsbf/view?usp=sharing)
-- [Pick and place, part 3](https://drive.google.com/file/d/1uvaylXGDiNH8FAaWE-Dtqp-R3NOQ6143/view?usp=sharing)
+## Limitations and safe reuse
 
-## Key RAPID concepts used
-- `MoveJ target, speed, zone, tool`: joint movement to a target, with speed data (`v1000`, `v5000`, `v50`) and zone data (`z10`, `z50`)
-- `robtarget`: a taught position, stored as a constant (x, y, z in mm, orientation as a quaternion)
-- `FOR ... ENDFOR` and `WHILE TRUE DO ... ENDWHILE`: repeat a motion n times or forever
-- `WaitTime`: pause between movements
-- Procedures (`PROC`): reusable blocks such as gripper open and close
+Some target configuration and external-axis values are abbreviated in the compiled report. The gripper procedures AOpenGripper and ACloseGripper are provided by a separate controller module that is not included here. The project files are therefore useful for reading and learning, but are not a complete controller deployment package.
 
-## Results
-The robot changed its speed as programmed, repeated motions in a loop and n times, opened and closed the gripper, moved along a triangle and a vertical square, and carried a cube from the pick-up point to the place point with stops of 1–3 s, repeating the cycle in a loop. The "No errors in program" message on the FlexPendant confirmed the RAPID code before it was run.
+Before executing any program, verify the target data, tool definition, payload, gripper configuration, workspace, operating mode, speed limits and safeguarding on the actual robot.
 
-## What I learned
-- Teaching and naming target positions with the pendant
-- How speed and zone data change the way the robot moves
-- Splitting a task into procedures, such as a gripper test and a pick and place
-- Safe operation in manual mode with a reduced jog speed
-- A better pick and place would use `MoveL` with the zone `fine` at the pick-up and place points, and a tool data that describes the gripper, so the cube is gripped exactly at the taught point
+## Team context
 
-## Team
-Lab done as a group with Hanae Belahsen, Mithil Vaishnav and Reese Larrauri.
+The compiled laboratory report lists Hanae Belahsen, Mithil Vaishnav, Reese Larrauri and Suhani Tyagi as the group members. This page documents the team's laboratory work and the files available in the repository; it does not assign exclusive authorship of every group activity.
+
+## Source
+
+Based on the ABB section of the compiled *Robots, Intelligent Automation* laboratory report (Lab 01, report pages 3–15).
