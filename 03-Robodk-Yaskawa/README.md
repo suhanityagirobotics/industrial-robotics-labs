@@ -4,9 +4,19 @@ In this lab, our group used RoboDK to create a drawing path for a Yaskawa Motoma
 
 ## Files in this folder
 
+- [lab 3.rdk](lab%203.rdk) – the native RoboDK station file.
+- [SIMULATION.mp4](SIMULATION.mp4) – recording of the RoboDK simulation.
 - [SUHANI.JBI](SUHANI.JBI) – the Yaskawa job exported from RoboDK.
 - [robodk.png](robodk.png) – screenshot of the RoboDK work.
 - [tcp_calibration_demo.py](tcp_calibration_demo.py) – Python example of the TCP calculation described below.
+
+## RoboDK station
+
+The station contains the Yaskawa Motoman robot, a tool named `Pen_TCP`, a reference frame named `Paper_Frame`, five targets and a program named `SUHANI`. The screenshot below shows the station tree and target arrangement in RoboDK.
+
+![RoboDK station with Pen_TCP, Paper_Frame, five targets and SUHANI program](robodk.png)
+
+Open the [native station file](lab%203.rdk) in RoboDK to inspect the setup. The included [simulation video](SIMULATION.mp4) shows the recorded simulation.
 
 ## Work carried out
 
@@ -39,12 +49,8 @@ python tcp_calibration_demo.py
 
 ## Videos
 
-- [RoboDK simulation](https://github.com/user-attachments/assets/cab5173f-cf32-4f37-8c7e-8c63767e88f1)
+- [RoboDK simulation recording](SIMULATION.mp4)
 - [Robot running the program](https://github.com/user-attachments/assets/cf40b3e2-8d21-4763-b986-6b2c187411ea)
-
-## Still to add
-
-The native RoboDK station file (.rdk), if available, and a video file stored directly in this folder would make it easier for someone else to open and review the work.
 
 Before running an exported program, check the robot model, active tool, work frame, target positions, speed, collision clearance and safety setup. The JBI coordinates in this repository should not be treated as ready-to-run positions.
 
